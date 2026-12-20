@@ -1,61 +1,41 @@
 
-import ollama
+from app.voice.speech_to_text import listen
+from app.core.chatbot import get_response
 
-MODEL = "qwen2:7b"
-
-messages = [
-    {
-        "role": "system",
-        "content": "You are Echo, a helpful local AI voice assistant. "
-                   "Be friendly, clear, and concise."
-    }
-]
 
 def start_echo():
 
-    print("_" * 60)
-    print("          ECHO VOICE ASSISTANT")
-    print("_" * 60)
+    print("=" * 40)
+    print("             ECHO")
+    print("       Offline Voice Assistant")
+    print("=" * 40)
 
-    print("\nEcho is ready! Type 'exit' to quit.\n")
+    print("\nEcho is ready!")
 
     while True:
 
-        user_input = input("You: ").strip()
+        command = input(
+            "\nPress Enter to speak or type 'exit' to quit: "
+        ).strip().lower()
 
-        if not user_input:
-            continue
-
-        if user_input.lower() in ["exit", "quit"]:
-            print("\nEcho: Goodbye!")
+        if command == "exit":
+            print("Echo: Goodbye!")
             break
 
-        messages.append({
-            "role": "user",
-            "content": user_input
-        })
-
         try:
+            user_input = listen()
 
-            response = ollama.chat(
-                model=MODEL,
-                messages=messages
-            )
+            if not user_input:
+                continue
 
-            assistant_reply = response.message.content
+            response = get_response(user_input)
 
-            print(f"\nEcho: {assistant_reply}\n")
-
-            messages.append({
-                "role": "assistant",
-                "content": assistant_reply
-            })
+            print(f"\nEcho: {response}")
 
         except Exception as error:
-
-            print(f"\nError: {error}\n")
-            messages.pop()
+            print(f"\nError: {error}")
 
 
 if __name__ == "__main__":
     start_echo()
+    
