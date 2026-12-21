@@ -1,10 +1,8 @@
 
 import ollama
 
-# Model configuration
 MODEL = "qwen2:7b"
 
-# Conversation history
 messages = [
     {
         "role": "system",
@@ -41,8 +39,6 @@ def get_response(user_input):
         return assistant_reply
 
     except Exception as error:
-
-        # Remove the failed user message
         messages.pop()
 
         print(f"Chatbot error: {error}")
