@@ -1,3 +1,5 @@
 ollama
 faster-whisper
 sounddevice
+piper-tts
+#python -m piper_tts.download_voices en_US-lessac-medium --data-dir data/voices

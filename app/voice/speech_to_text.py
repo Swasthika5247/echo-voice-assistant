@@ -52,14 +52,12 @@ import sounddevice as sd
 import numpy as np
 from faster_whisper import WhisperModel
 
-# Configuration
 SAMPLE_RATE = 16000
 SILENCE_LIMIT = 1.2
 INITIAL_TIMEOUT = 10
 MAX_DURATION = 90
 THRESHOLD = 0.008
 
-# Load Whisper model once
 model = WhisperModel(
     "small.en",
     device="cpu",
@@ -92,7 +90,6 @@ def listen():
                 chunk_duration = 1024 / SAMPLE_RATE
                 elapsed_time += chunk_duration
 
-                # Calculate audio volume
                 volume = np.linalg.norm(audio) / np.sqrt(len(audio))
 
                 if volume > THRESHOLD:
@@ -104,16 +101,13 @@ def listen():
 
                     silence_time += chunk_duration
 
-                # Save audio after speech begins
                 if speech_detected:
                     recording.append(audio.copy())
 
-                # Stop after silence
                 if silence_time >= SILENCE_LIMIT:
                     print("Speech finished.")
                     break
 
-                # Stop waiting if nobody speaks
                 if not speech_detected and elapsed_time >= INITIAL_TIMEOUT:
                     print("No speech detected.")
                     return None
@@ -125,7 +119,6 @@ def listen():
     if not recording:
         return None
 
-    # Combine recorded audio
     audio_data = np.concatenate(recording).flatten()
 
     print("Transcribing...")
